@@ -94,4 +94,57 @@ public class MedicamentoDAO {
             return false;
         }
     }
+    
+ // Buscar un medicamento específico por ID y usuario (evita acceder a datos de otro usuario)
+    public Medicamento buscarPorId(int id, int usuarioId) {
+        String sql = "SELECT id, usuario_id, nombre, dosis, presentacion, stock_actual, fecha_vencimiento "
+                   + "FROM medicamentos WHERE id = ? AND usuario_id = ?";
+
+        try (Connection conn = ConexionDB.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+            ps.setInt(2, usuarioId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    Medicamento med = new Medicamento();
+                    med.setId(rs.getInt("id"));
+                    med.setUsuarioId(rs.getInt("usuario_id"));
+                    med.setNombre(rs.getString("nombre"));
+                    med.setDosis(rs.getString("dosis"));
+                    med.setPresentacion(rs.getString("presentacion"));
+                    med.setStockActual(rs.getInt("stock_actual"));
+                    med.setFechaVencimiento(rs.getDate("fecha_vencimiento"));
+                    return med;
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Error al buscar medicamento por ID: " + e.getMessage());
+        }
+
+        return null;
+    }
+
+    // Eliminar un medicamento por ID y usuario
+    public boolean eliminar(int id, int usuarioId) {
+        String sql = "DELETE FROM medicamentos WHERE id = ? AND usuario_id = ?";
+
+        try (Connection conn = ConexionDB.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+            ps.setInt(2, usuarioId);
+
+            int filasAfectadas = ps.executeUpdate();
+            return filasAfectadas > 0;
+
+        } catch (SQLException e) {
+            System.out.println("Error al eliminar medicamento: " + e.getMessage());
+            return false;
+        }
+    }
 }
+
+
