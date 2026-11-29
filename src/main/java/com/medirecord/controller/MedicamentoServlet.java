@@ -171,7 +171,8 @@ public class MedicamentoServlet extends HttpServlet {
                 return (Integer) idObj;
             }
         }
-        // Fallback temporal para pruebas de Fase 2 antes de integrar sesión real de Fase 3
+        // TODO FASE 3: ELIMINAR este fallback antes de entregar (con login real, sin sesión debe devolver 0)
+        // ADVERTENCIA: mientras exista, cualquier visitante actúa como el usuario 1.
         return 1;
     }
 

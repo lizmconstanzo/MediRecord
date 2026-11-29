@@ -36,28 +36,28 @@
         </c:choose>
 
         <div>
-            <label>Nombre*:</label>
-            <input type="text" name="nombre" required
+            <label for="nombre">Nombre*:</label>
+            <input type="text" id="nombre" name="nombre" required maxlength="120"
                    value="<c:out value='${medicamentoEditar.nombre}' />" />
         </div>
         <div>
-            <label>Dosis:</label>
-            <input type="text" name="dosis"
+            <label for="dosis">Dosis:</label>
+            <input type="text" id="dosis" name="dosis" maxlength="80"
                    value="<c:out value='${medicamentoEditar.dosis}' />" />
         </div>
         <div>
-            <label>Presentación:</label>
-            <input type="text" name="presentacion"
+            <label for="presentacion">Presentación:</label>
+            <input type="text" id="presentacion" name="presentacion" maxlength="80"
                    value="<c:out value='${medicamentoEditar.presentacion}' />" />
         </div>
         <div>
-            <label>Stock actual*:</label>
-            <input type="number" name="stockActual" min="0" required
+            <label for="stockActual">Stock actual*:</label>
+            <input type="number" id="stockActual" name="stockActual" min="0" required
                    value="${not empty medicamentoEditar ? medicamentoEditar.stockActual : 0}" />
         </div>
         <div>
-            <label>Fecha de vencimiento:</label>
-            <input type="date" name="fechaVencimiento"
+            <label for="fechaVencimiento">Fecha de vencimiento*:</label>
+            <input type="date" id="fechaVencimiento" name="fechaVencimiento" required
                    value="${medicamentoEditar.fechaVencimiento}" />
         </div>
 

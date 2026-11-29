@@ -4,10 +4,11 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>MediRecord</title>
 </head>
 <body>
  <h1>Medirecord</h1>
  <p>Servidor funcionando correctamente.</p>
+ <p><a href="${pageContext.request.contextPath}/medicamentos">Ir a Medicamentos</a></p>
 </body>
 </html>
