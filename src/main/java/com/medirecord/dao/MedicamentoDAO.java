@@ -1,5 +1,6 @@
 package com.medirecord.dao;
 
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -127,8 +128,9 @@ public class MedicamentoDAO {
         return null;
     }
 
-    // Eliminar un medicamento por ID y usuario
-    public boolean eliminar(int id, int usuarioId) {
+    
+ // Eliminar un medicamento por ID y usuario
+    public boolean eliminar(int id, int usuarioId) throws SQLIntegrityConstraintViolationException {
         String sql = "DELETE FROM medicamentos WHERE id = ? AND usuario_id = ?";
 
         try (Connection conn = ConexionDB.getConnection();
@@ -140,6 +142,9 @@ public class MedicamentoDAO {
             int filasAfectadas = ps.executeUpdate();
             return filasAfectadas > 0;
 
+        } catch (SQLIntegrityConstraintViolationException e) {
+            System.out.println("No se puede eliminar medicamento por restriccion de FK: " + e.getMessage());
+            throw e;
         } catch (SQLException e) {
             System.out.println("Error al eliminar medicamento: " + e.getMessage());
             return false;

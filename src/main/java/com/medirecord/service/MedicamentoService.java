@@ -1,6 +1,7 @@
 package com.medirecord.service;
 
 import java.sql.Date;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -51,15 +52,19 @@ public class MedicamentoService {
         if (usuarioId <= 0) {
             return "No se identificó el usuario propietario.";
         }
-        boolean eliminado = medicamentoDAO.eliminar(id, usuarioId);
-        return eliminado ? null : "No se pudo eliminar el medicamento.";
+        try {
+            boolean eliminado = medicamentoDAO.eliminar(id, usuarioId);
+            return eliminado ? null : "No se pudo eliminar el medicamento.";
+        } catch (SQLIntegrityConstraintViolationException e) {
+            return "Este medicamento tiene tratamientos asociados; elimínalos primero.";
+        }
     }
 
-    private String validarMedicamento(Medicamento med, boolean requiereId) {
+    private String validarMedicamento(Medicamento med, boolean esActualizacion) {
         if (med == null) {
             return "Los datos del medicamento son obligatorios.";
         }
-        if (requiereId && med.getId() <= 0) {
+        if (esActualizacion && med.getId() <= 0) {
             return "El identificador del medicamento no es válido.";
         }
         if (med.getUsuarioId() <= 0) {
@@ -71,20 +76,29 @@ public class MedicamentoService {
         if (med.getNombre().trim().length() > 120) {
             return "El nombre del medicamento no puede superar los 120 caracteres.";
         }
+        if (med.getDosis() != null && med.getDosis().trim().length() > 80) {
+            return "La dosis no puede superar los 80 caracteres.";
+        }
+        if (med.getPresentacion() != null && med.getPresentacion().trim().length() > 80) {
+            return "La presentación no puede superar los 80 caracteres.";
+        }
         if (med.getStockActual() < 0) {
             return "El stock no puede ser menor que 0.";
         }
+
         Date fechaVenc = med.getFechaVencimiento();
         if (fechaVenc == null) {
             return "La fecha de vencimiento es obligatoria.";
         }
+
         LocalDate fechaLocal = fechaVenc.toLocalDate();
         if (fechaLocal.getYear() < 1900) {
             return "La fecha de vencimiento no es válida.";
         }
-        if (fechaLocal.isBefore(LocalDate.now())) {
+        if (!esActualizacion && fechaLocal.isBefore(LocalDate.now())) {
             return "La fecha de vencimiento no puede ser anterior a la fecha actual.";
         }
+
         return null;
     }
 }
