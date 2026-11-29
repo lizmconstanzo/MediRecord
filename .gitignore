@@ -20,7 +20,6 @@ Servers/
 
 # Package Files (conservando librerias en WEB-INF/lib)
 *.jar
-!src/main/webapp/WEB-INF/lib/*.jar
 *.war
 *.nar
 *.ear
