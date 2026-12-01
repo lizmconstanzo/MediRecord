@@ -9,6 +9,10 @@
 <body>
     <h1>Medicamentos</h1>
 
+<form action="${pageContext.request.contextPath}/logout" method="get">
+    <button type="submit">Cerrar sesión</button>
+</form>
+
     <c:if test="${not empty mensajeExito}">
         <p><strong>Éxito:</strong> <c:out value="${mensajeExito}" /></p>
     </c:if>
