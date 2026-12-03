@@ -1,35 +1,20 @@
 package com.medirecord.model;
 
-import java.sql.Date;
-import java.sql.Time;
+import java.time.LocalDate;
+import java.time.LocalTime;
 
-public class Tratamiento {
-    private int id;
-    private int usuarioId;
+public class Tratamiento extends EntidadDeUsuario {
+
+    private static final long serialVersionUID = 1L;
+
     private int medicamentoId;
     private int frecuenciaHoras;
-    private Time horaInicio;
-    private Date fechaInicio;
-    private Date fechaFin;
-    private boolean activo;
+    private LocalTime horaInicio;
+    private LocalDate fechaInicio;
+    private LocalDate fechaFin;
+    private boolean activo = true;
 
     public Tratamiento() {
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public int getUsuarioId() {
-        return usuarioId;
-    }
-
-    public void setUsuarioId(int usuarioId) {
-        this.usuarioId = usuarioId;
     }
 
     public int getMedicamentoId() {
@@ -48,27 +33,27 @@ public class Tratamiento {
         this.frecuenciaHoras = frecuenciaHoras;
     }
 
-    public Time getHoraInicio() {
+    public LocalTime getHoraInicio() {
         return horaInicio;
     }
 
-    public void setHoraInicio(Time horaInicio) {
+    public void setHoraInicio(LocalTime horaInicio) {
         this.horaInicio = horaInicio;
     }
 
-    public Date getFechaInicio() {
+    public LocalDate getFechaInicio() {
         return fechaInicio;
     }
 
-    public void setFechaInicio(Date fechaInicio) {
+    public void setFechaInicio(LocalDate fechaInicio) {
         this.fechaInicio = fechaInicio;
     }
 
-    public Date getFechaFin() {
+    public LocalDate getFechaFin() {
         return fechaFin;
     }
 
-    public void setFechaFin(Date fechaFin) {
+    public void setFechaFin(LocalDate fechaFin) {
         this.fechaFin = fechaFin;
     }
 
@@ -78,5 +63,39 @@ public class Tratamiento {
 
     public void setActivo(boolean activo) {
         this.activo = activo;
+    }
+
+    // ---- Comportamiento del dominio ----
+
+    /** Un tratamiento está vigente si está activo y la fecha cae dentro de su rango. */
+    public boolean estaVigente(LocalDate fecha) {
+        if (!activo || fechaInicio == null || fecha == null || fecha.isBefore(fechaInicio)) {
+            return false;
+        }
+        return fechaFin == null || !fecha.isAfter(fechaFin);
+    }
+
+    @Override
+    public String validar() {
+        String error = validarPropietario();
+        if (error != null) {
+            return error;
+        }
+        if (medicamentoId <= 0) {
+            return "Debes seleccionar un medicamento.";
+        }
+        if (frecuenciaHoras <= 0 || frecuenciaHoras > 24) {
+            return "La frecuencia debe estar entre 1 y 24 horas.";
+        }
+        if (horaInicio == null) {
+            return "La hora de inicio es obligatoria.";
+        }
+        if (fechaInicio == null) {
+            return "La fecha de inicio es obligatoria.";
+        }
+        if (fechaFin != null && fechaFin.isBefore(fechaInicio)) {
+            return "La fecha de fin no puede ser anterior a la de inicio.";
+        }
+        return null;
     }
 }
