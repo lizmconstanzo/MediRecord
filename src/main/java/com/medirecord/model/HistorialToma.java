@@ -7,7 +7,7 @@ public class HistorialToma {
     private int tratamientoId;
     private Timestamp fechaHoraProgramada;
     private Timestamp fechaHoraReal;
-    private String estado;
+    private EstadoToma estado;
 
     public HistorialToma() {
     }
@@ -44,11 +44,11 @@ public class HistorialToma {
         this.fechaHoraReal = fechaHoraReal;
     }
 
-    public String getEstado() {
+    public EstadoToma getEstado() {
         return estado;
     }
 
-    public void setEstado(String estado) {
+    public void setEstado(EstadoToma estado) {
         this.estado = estado;
     }
 }
