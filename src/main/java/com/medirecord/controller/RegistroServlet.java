@@ -44,3 +44,4 @@ public class RegistroServlet extends BaseServlet {
         redirigir(request, response, "/login.jsp?registro=exitoso");
     }
 }
+
