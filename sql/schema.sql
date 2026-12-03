@@ -56,8 +56,9 @@ CREATE TABLE IF NOT EXISTS historial_tomas (
 );
 
 -- Datos de prueba iniciales
+-- Usuario demo: demo@medirecord.local / Demo1234!  (hash BCrypt válido; cámbialo fuera de pruebas)
 INSERT IGNORE INTO usuarios (id, nombre, correo, password_hash, rol) VALUES
-(1, 'Paciente Demo', 'demo@medirecord.local', '$2a$10$ejemploHashTemporalCambiar1234567890123456789012', 'USER');
+(1, 'Paciente Demo', 'demo@medirecord.local', '$2a$10$TIUDHXobAUcGfhLNKHIsPOBFhBzF1eZDtM40TLCmDb9mjoQXs4TE2', 'USER');
 
 INSERT IGNORE INTO medicamentos (id, usuario_id, nombre, dosis, presentacion, stock_actual, fecha_vencimiento) VALUES
 (1, 1, 'Ibuprofeno 400mg', '1 tableta', 'Tabletas', 20, DATE_ADD(CURDATE(), INTERVAL 180 DAY)),
