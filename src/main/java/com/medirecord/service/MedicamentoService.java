@@ -1,19 +1,22 @@
 package com.medirecord.service;
 
-import java.sql.Date;
 import java.sql.SQLIntegrityConstraintViolationException;
-import java.time.LocalDate;
 import java.util.List;
 
 import com.medirecord.dao.MedicamentoDAO;
 import com.medirecord.model.Medicamento;
 
-public class MedicamentoService {
+public class MedicamentoService extends BaseService<Medicamento> {
 
     private final MedicamentoDAO medicamentoDAO;
 
     public MedicamentoService() {
-        this.medicamentoDAO = new MedicamentoDAO();
+        this(new MedicamentoDAO());
+    }
+
+    /** Constructor con inyección de dependencia (permite sustituir el DAO en pruebas). */
+    public MedicamentoService(MedicamentoDAO medicamentoDAO) {
+        this.medicamentoDAO = medicamentoDAO;
     }
 
     public List<Medicamento> listarMedicamentos(int usuarioId) {
@@ -28,21 +31,11 @@ public class MedicamentoService {
     }
 
     public String crearMedicamento(Medicamento med) {
-        String errorValidacion = validarMedicamento(med, false);
-        if (errorValidacion != null) {
-            return errorValidacion;
-        }
-        boolean insertado = medicamentoDAO.insertar(med);
-        return insertado ? null : "No se pudo guardar el medicamento en la base de datos.";
+        return guardar(med, false);
     }
 
     public String actualizarMedicamento(Medicamento med) {
-        String errorValidacion = validarMedicamento(med, true);
-        if (errorValidacion != null) {
-            return errorValidacion;
-        }
-        boolean actualizado = medicamentoDAO.actualizar(med);
-        return actualizado ? null : "No se pudo actualizar el medicamento (verifica que exista y pertenezca al usuario).";
+        return guardar(med, true);
     }
 
     public String eliminarMedicamento(int id, int usuarioId) {
@@ -53,52 +46,30 @@ public class MedicamentoService {
             return "No se identificó el usuario propietario.";
         }
         try {
-            boolean eliminado = medicamentoDAO.eliminar(id, usuarioId);
-            return eliminado ? null : "No se pudo eliminar el medicamento.";
+            return medicamentoDAO.eliminar(id, usuarioId) ? null : "No se pudo eliminar el medicamento.";
         } catch (SQLIntegrityConstraintViolationException e) {
             return "Este medicamento tiene tratamientos asociados; elimínalos primero.";
         }
     }
 
-    private String validarMedicamento(Medicamento med, boolean esActualizacion) {
-        if (med == null) {
-            return "Los datos del medicamento son obligatorios.";
-        }
-        if (esActualizacion && med.getId() <= 0) {
-            return "El identificador del medicamento no es válido.";
-        }
-        if (med.getUsuarioId() <= 0) {
-            return "No se identificó el usuario del medicamento.";
-        }
-        if (med.getNombre() == null || med.getNombre().trim().isEmpty()) {
-            return "El nombre del medicamento es obligatorio.";
-        }
-        if (med.getNombre().trim().length() > 120) {
-            return "El nombre del medicamento no puede superar los 120 caracteres.";
-        }
-        if (med.getDosis() != null && med.getDosis().trim().length() > 80) {
-            return "La dosis no puede superar los 80 caracteres.";
-        }
-        if (med.getPresentacion() != null && med.getPresentacion().trim().length() > 80) {
-            return "La presentación no puede superar los 80 caracteres.";
-        }
-        if (med.getStockActual() < 0) {
-            return "El stock no puede ser menor que 0.";
-        }
-
-        Date fechaVenc = med.getFechaVencimiento();
-        if (fechaVenc == null) {
-            return "La fecha de vencimiento es obligatoria.";
-        }
-
-        LocalDate fechaLocal = fechaVenc.toLocalDate();
-        if (fechaLocal.getYear() < 1900) {
-            return "La fecha de vencimiento no es válida.";
-        }
-        if (!esActualizacion && fechaLocal.isBefore(LocalDate.now())) {
+    @Override
+    protected String validarNegocio(Medicamento med, boolean esActualizacion) {
+        // Al crear no se acepta un medicamento ya vencido; al editar sí (p. ej. corregir stock).
+        if (!esActualizacion && med.estaVencido()) {
             return "La fecha de vencimiento no puede ser anterior a la fecha actual.";
         }
-
         return null;
+    }
+
+    @Override
+    protected boolean persistir(Medicamento med, boolean esActualizacion) {
+        return esActualizacion ? medicamentoDAO.actualizar(med) : medicamentoDAO.insertar(med);
+    }
+
+    @Override
+    protected String mensajeErrorPersistencia(boolean esActualizacion) {
+        return esActualizacion
+                ? "No se pudo actualizar el medicamento (verifica que exista y pertenezca al usuario)."
+                : "No se pudo guardar el medicamento en la base de datos.";
     }
 }

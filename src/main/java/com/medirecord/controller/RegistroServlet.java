@@ -1,69 +1,47 @@
 package com.medirecord.controller;
 
-import com.medirecord.dao.UsuarioDAO;
-import com.medirecord.model.Usuario;
-import com.medirecord.util.PasswordUtil;
-
 import java.io.IOException;
+
+import com.medirecord.service.UsuarioService;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/registro")
-public class RegistroServlet extends HttpServlet {
+public class RegistroServlet extends BaseServlet {
 
-private UsuarioDAO usuarioDAO = new UsuarioDAO();
+    private static final long serialVersionUID = 1L;
 
-@Override
-protected void doGet(HttpServletRequest request, HttpServletResponse response)
-throws ServletException, IOException {
+    private final UsuarioService usuarioService = new UsuarioService();
 
-request.getRequestDispatcher("/registro.jsp").forward(request, response);
+    @Override
+    protected boolean requiereSesion() {
+        return false;
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        irA(request, response, "/registro.jsp");
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String error = usuarioService.registrar(
+                request.getParameter("nombre"),
+                request.getParameter("correo"),
+                request.getParameter("password"));
+
+        if (error != null) {
+            request.setAttribute("error", error);
+            irA(request, response, "/registro.jsp");
+            return;
+        }
+        redirigir(request, response, "/login.jsp?registro=exitoso");
+    }
 }
 
-@Override
-protected void doPost(HttpServletRequest request, HttpServletResponse response)
-throws ServletException, IOException {
-
-String nombre = request.getParameter("nombre");
-String correo = request.getParameter("correo");
-String password = request.getParameter("password");
-
-if (nombre == null || correo == null || password == null ||
-nombre.trim().isEmpty() || correo.trim().isEmpty() || password.isEmpty()) {
-
-request.setAttribute("error", "Todos los campos son obligatorios.");
-request.getRequestDispatcher("/registro.jsp").forward(request, response);
-return;
-}
-
-if (usuarioDAO.buscarPorCorreo(correo) != null) {
-
-request.setAttribute("error", "Este correo ya está registrado.");
-request.getRequestDispatcher("/registro.jsp").forward(request, response);
-return;
-}
-
-Usuario usuario = new Usuario();
-
-usuario.setNombre(nombre);
-usuario.setCorreo(correo);
-usuario.setPasswordHash(PasswordUtil.encriptar(password));
-usuario.setRol("USER");
-
-if (usuarioDAO.registrar(usuario)) {
-
-    response.sendRedirect(request.getContextPath() + "/login.jsp?registro=exitoso");
-
-} else {
-
-    request.setAttribute("error", "No se pudo registrar el usuario.");
-    request.getRequestDispatcher("/registro.jsp").forward(request, response);
-}
-
-}
-
-}

@@ -1,64 +1,58 @@
 package com.medirecord.controller;
 
-import com.medirecord.dao.UsuarioDAO;
-import com.medirecord.model.Usuario;
-import com.medirecord.util.PasswordUtil;
-
 import java.io.IOException;
+
+import com.medirecord.model.Usuario;
+import com.medirecord.service.UsuarioService;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 @WebServlet("/login")
-public class LoginServlet extends HttpServlet {
+public class LoginServlet extends BaseServlet {
 
-private UsuarioDAO usuarioDAO = new UsuarioDAO();
+    private static final long serialVersionUID = 1L;
 
-@Override
-protected void doGet(HttpServletRequest request, HttpServletResponse response)
-throws ServletException, IOException {
+    private final UsuarioService usuarioService = new UsuarioService();
 
-request.getRequestDispatcher("/login.jsp").forward(request, response);
-}
+    @Override
+    protected boolean requiereSesion() {
+        return false;
+    }
 
-@Override
-protected void doPost(HttpServletRequest request, HttpServletResponse response)
-throws ServletException, IOException {
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        irA(request, response, "/login.jsp");
+    }
 
-String correo = request.getParameter("correo");
-String password = request.getParameter("password");
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
 
-if (correo == null || password == null ||
-correo.trim().isEmpty() || password.isEmpty()) {
+        String correo = request.getParameter("correo");
+        String password = request.getParameter("password");
 
-request.setAttribute("error", "Completa todos los campos.");
-request.getRequestDispatcher("/login.jsp").forward(request, response);
-return;
-}
+        if (correo == null || password == null || correo.trim().isEmpty() || password.isEmpty()) {
+            request.setAttribute("error", "Completa todos los campos.");
+            irA(request, response, "/login.jsp");
+            return;
+        }
 
-Usuario usuario = usuarioDAO.buscarPorCorreo(correo);
+        Usuario usuario = usuarioService.autenticar(correo, password);
+        if (usuario == null) {
+            request.setAttribute("error", "Correo o contraseña incorrectos.");
+            irA(request, response, "/login.jsp");
+            return;
+        }
 
-if (usuario == null || !PasswordUtil.verificar(password, usuario.getPasswordHash())) {
+        HttpSession session = request.getSession();
+        request.changeSessionId(); // evita fijación de sesión
+        session.setAttribute(ATTR_USUARIO, usuario);
 
-    request.setAttribute("error", "Correo o contraseña incorrectos.");
-    request.getRequestDispatcher("/login.jsp").forward(request, response);
-    return;
-}
-
-HttpSession session = request.getSession();
-request.changeSessionId();
-
-usuario.setPasswordHash(null);
-
-session.setAttribute("usuario", usuario);
-session.setAttribute("usuarioId", usuario.getId());
-
-response.sendRedirect(request.getContextPath() + "/medicamentos");
-
-}
-
+        redirigir(request, response, "/medicamentos");
+    }
 }

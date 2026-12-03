@@ -4,24 +4,34 @@ import java.io.IOException;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 @WebServlet("/logout")
-public class LogoutServlet extends HttpServlet {
+public class LogoutServlet extends BaseServlet {
 
-@Override
-protected void doGet(HttpServletRequest request, HttpServletResponse response)
-throws ServletException, IOException {
+    private static final long serialVersionUID = 1L;
 
-HttpSession session = request.getSession(false);
+    @Override
+    protected boolean requiereSesion() {
+        return false;
+    }
 
-if (session != null) {
-session.invalidate();
-}
+    // Cerrar sesión cambia el estado, por lo que se hace con POST (no con un enlace GET).
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        HttpSession session = request.getSession(false);
+        if (session != null) {
+            session.invalidate();
+        }
+        redirigir(request, response, "/login.jsp");
+    }
 
-response.sendRedirect(request.getContextPath() + "/login.jsp");
-}
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        redirigir(request, response, "/medicamentos");
+    }
 }

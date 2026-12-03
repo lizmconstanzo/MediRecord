@@ -1,5 +1,6 @@
 
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <!DOCTYPE html>
 <html>
@@ -11,7 +12,7 @@
 
     <h1>Iniciar sesión en MediRecord</h1>
 
-    <p>${error}</p>
+    <c:if test="${not empty error}"><p><c:out value="${error}" /></p></c:if>
 
     <% if ("exitoso".equals(request.getParameter("registro"))) { %>
         <p>¡Tu cuenta fue creada correctamente! Ahora puedes iniciar sesión.</p>
@@ -39,3 +40,4 @@
 
 </body>
 </html>
+

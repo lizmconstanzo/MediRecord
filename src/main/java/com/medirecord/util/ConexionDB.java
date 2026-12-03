@@ -7,7 +7,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
-public class ConexionDB {
+public final class ConexionDB {
 
     private static final Properties PROPS = new Properties();
 
@@ -27,6 +27,9 @@ public class ConexionDB {
         } catch (IOException e) {
             throw new RuntimeException("Error al cargar db.properties", e);
         }
+    }
+
+    private ConexionDB() {
     }
 
     public static Connection getConnection() throws SQLException {

@@ -1,5 +1,6 @@
 
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <!DOCTYPE html>
 <html>
@@ -11,7 +12,7 @@
 
     <h1>Crear cuenta en MediRecord</h1>
 
-    <p>${error}</p>
+    <c:if test="${not empty error}"><p><c:out value="${error}" /></p></c:if>
 
     <form action="${pageContext.request.contextPath}/registro" method="post">
 
@@ -26,7 +27,7 @@
         <br><br>
 
         <label>Contraseña:</label>
-        <input type="password" name="password" required>
+        <input type="password" name="password" required minlength="8" maxlength="72">
 
         <br><br>
 

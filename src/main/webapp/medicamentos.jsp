@@ -9,7 +9,7 @@
 <body>
     <h1>Medicamentos</h1>
 
-<form action="${pageContext.request.contextPath}/logout" method="get">
+<form action="${pageContext.request.contextPath}/logout" method="post">
     <button type="submit">Cerrar sesión</button>
 </form>
 
