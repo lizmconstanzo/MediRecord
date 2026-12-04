@@ -29,7 +29,7 @@
     <div class="sidebar-pie">
         <span class="usuario"><c:out value="${sessionScope.usuario.nombre}" /></span>
         <form action="${pageContext.request.contextPath}/logout" method="post">
-            <button type="submit" class="btn btn-s">Cerrar sesiÃ³n</button>
+            <button type="submit" class="btn btn-s">Cerrar sesión</button>
         </form>
     </div>
 </aside>
