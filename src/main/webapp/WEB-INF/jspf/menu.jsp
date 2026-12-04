@@ -1,4 +1,3 @@
-<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <aside class="sidebar">
     <div class="marca">
@@ -19,6 +18,9 @@
         <a href="${pageContext.request.contextPath}/medicamentos"
            class="${param.activo == 'medicamentos' ? 'activo' : ''}"
            ${param.activo == 'medicamentos' ? 'aria-current="page"' : ''}>Medicamentos</a>
+        <a href="${pageContext.request.contextPath}/tratamientos"
+           class="${param.activo == 'tratamientos' ? 'activo' : ''}"
+           ${param.activo == 'tratamientos' ? 'aria-current="page"' : ''}>Tratamientos</a>
         <a href="${pageContext.request.contextPath}/tomas?vista=historial"
            class="${param.activo == 'historial' ? 'activo' : ''}"
            ${param.activo == 'historial' ? 'aria-current="page"' : ''}>Historial</a>
@@ -27,7 +29,7 @@
     <div class="sidebar-pie">
         <span class="usuario"><c:out value="${sessionScope.usuario.nombre}" /></span>
         <form action="${pageContext.request.contextPath}/logout" method="post">
-            <button type="submit" class="btn btn-s">Cerrar sesiÃ³n</button>
+            <button type="submit" class="btn btn-s">Cerrar sesión</button>
         </form>
     </div>
 </aside>

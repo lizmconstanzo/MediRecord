@@ -1,4 +1,4 @@
-/* ===== MediRecord: estilos (basado en el diseño del lienzo) ===== */
+/* ===== MediRecord: estilos ===== */
 :root {
   --verde: #0F766E;
   --verde-oscuro: #0B5C56;
@@ -23,7 +23,8 @@ a { color: var(--verde); }
 a:hover { color: var(--verde-oscuro); }
 
 /* ----- Estructura: menú lateral + contenido ----- */
-.app { display: flex; flex-wrap: wrap; min-height: 100vh; }
+/* .layout es un alias de .app (lo usan las páginas de tratamientos) */
+.app, .layout { display: flex; flex-wrap: wrap; min-height: 100vh; }
 
 .sidebar {
   flex: 1 1 240px;
@@ -56,8 +57,14 @@ a:hover { color: var(--verde-oscuro); }
   flex-direction: column;
   gap: 24px;
 }
-.encabezado h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; }
-.encabezado p { margin: 0; color: var(--tinta-suave); font-size: 16px; }
+
+/* .encabezado-pagina: título + botón a la derecha (tratamientos) */
+.encabezado h1, .encabezado-pagina h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; }
+.encabezado p, .subtitulo { margin: 0; color: var(--tinta-suave); font-size: 16px; }
+.encabezado-pagina {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  align-items: flex-start; justify-content: space-between;
+}
 
 .columnas { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
 .col-tabla { flex: 999 1 560px; min-width: 0; }
@@ -79,14 +86,24 @@ th {
 td { padding: 14px 16px; border-bottom: 1px solid #EAF0EE; white-space: nowrap; }
 tbody tr:last-child td { border-bottom: 0; }
 td.vacio { white-space: normal; text-align: center; color: var(--tinta-suave); padding: 32px 16px; }
+p.vacio { margin: 0; text-align: center; color: var(--tinta-suave); padding: 32px 16px; }
+
+/* Celda de acciones: se mantiene como celda de tabla (no flex) para no romper la fila */
 .acciones { display: inline-flex; gap: 8px; align-items: center; }
+td.acciones { display: table-cell; }
+td.acciones > * { display: inline-flex; vertical-align: middle; margin: 0 6px 0 0; }
+td.acciones > *:last-child { margin-right: 0; }
+.inline-form { display: inline-flex; margin: 0; }
+.tabla .btn { min-height: 36px; padding: 0 14px; font-size: 14px; border-radius: 10px; }
 
 /* ----- Formulario ----- */
 .campo { display: flex; flex-direction: column; }
-.fila { display: flex; gap: 12px; }
-.fila .campo { flex: 1; min-width: 0; }
+.fila, .fila-campos { display: flex; flex-wrap: wrap; gap: 12px; }
+.fila .campo, .fila-campos .campo { flex: 1 1 200px; min-width: 0; }
+.formulario { padding: 24px; display: flex; flex-direction: column; gap: 18px; max-width: 720px; }
 label { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-input[type="text"], input[type="number"], input[type="date"],
+
+input[type="text"], input[type="number"], input[type="date"], input[type="time"],
 input[type="email"], input[type="password"] {
   width: 100%; min-height: 44px; padding: 0 12px;
   border: 1px solid var(--borde-fuerte); border-radius: 10px;
@@ -94,11 +111,22 @@ input[type="email"], input[type="password"] {
 }
 input:focus { outline: 2px solid var(--verde); outline-offset: 1px; }
 
+.campo-check label {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin: 0; font-weight: 500; cursor: pointer;
+}
+.campo-check input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--verde); }
+
 /* ----- Desplegables (select) ----- */
 select {
+  -webkit-appearance: none; -moz-appearance: none; appearance: none;
   width: 100%; min-height: 44px; padding: 0 36px 0 12px;
   border: 1px solid var(--borde-fuerte); border-radius: 10px;
-  font: 400 15px 'Inter', system-ui, sans-serif; color: var(--tinta); background-color: #fff;
+  font: 400 15px 'Inter', system-ui, sans-serif; color: var(--tinta);
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2354655F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
   cursor: pointer;
 }
 select:focus { outline: 2px solid var(--verde); outline-offset: 1px; }
@@ -120,10 +148,10 @@ select:focus { outline: 2px solid var(--verde); outline-offset: 1px; }
 .btn-p:hover { background: var(--verde-oscuro); color: #fff; }
 .btn-s { background: #fff; color: var(--tinta); border-color: #BFCFCA; }
 .btn-s:hover { background: #EEF4F2; color: var(--tinta); }
-.btn-d { background: #fff; color: #8A1F1F; border-color: #E3BDBD; }
-.btn-d:hover { background: #FBEFEF; color: #8A1F1F; }
-.form-acciones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
-.form-acciones .btn { flex: 1 1 120px; }
+.btn-d, .btn-peligro { background: #fff; color: #8A1F1F; border-color: #E3BDBD; }
+.btn-d:hover, .btn-peligro:hover { background: #FBEFEF; color: #8A1F1F; }
+.form-acciones, .acciones-form { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+.form-acciones .btn, .acciones-form .btn { flex: 0 1 auto; min-width: 140px; }
 
 /* ----- Etiquetas de estado ----- */
 .badge {
@@ -131,14 +159,14 @@ select:focus { outline: 2px solid var(--verde); outline-offset: 1px; }
   font-size: 13px; font-weight: 600; white-space: nowrap;
 }
 .badge-ok { background: #DCF3E8; color: #0B5C3B; }
-.badge-aviso { background: #FFF1D6; color: #7A4A06; }
+.badge-aviso, .badge-pausado { background: #FFF1D6; color: #7A4A06; }
 .badge-peligro { background: #F6E0E0; color: #8A1F1F; }
 .stock { display: inline-flex; align-items: center; gap: 8px; }
 
-/* ----- Mensajes ----- */
-.mensaje { padding: 14px 18px; border-radius: 12px; font-size: 15px; font-weight: 500; }
-.mensaje-ok { background: #DCF3E8; color: #0B5C3B; }
-.mensaje-error { background: #F6E0E0; color: #6E1818; }
+/* ----- Mensajes / alertas ----- */
+.mensaje, .alerta { padding: 14px 18px; border-radius: 12px; font-size: 15px; font-weight: 500; }
+.mensaje-ok, .alerta-exito { background: #DCF3E8; color: #0B5C3B; }
+.mensaje-error, .alerta-error { background: #F6E0E0; color: #6E1818; }
 
 /* ----- Pie del menú lateral (usuario + cerrar sesión) ----- */
 .sidebar-pie {
@@ -171,6 +199,7 @@ select:focus { outline: 2px solid var(--verde); outline-offset: 1px; }
 @media (max-width: 720px) {
   .contenido { padding: 24px 16px; }
   .sidebar { max-width: none; border-right: 0; border-bottom: 1px solid var(--borde); }
+  .formulario { padding: 16px; }
   .auth-marca, .auth-form { padding: 32px 20px; }
   .auth-marca h1 { font-size: 32px; }
 }
