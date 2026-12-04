@@ -1,12 +1,5 @@
 package com.medirecord.model;
 
-public enum EstadoToma {
-    PENDIENTE,
-    TOMADA,
-    OMITIDA
-}
-package com.medirecord.model;
-
 /** Estados posibles de una toma programada (columna {@code historial_tomas.estado}). */
 public enum EstadoToma {
     PENDIENTE,
@@ -25,4 +18,3 @@ public enum EstadoToma {
         }
     }
 }
-S

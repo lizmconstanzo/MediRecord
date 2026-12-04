@@ -1,6 +1,4 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%-- Menú lateral reutilizable. Uso:
-     <jsp:include page="/WEB-INF/jspf/menu.jsp"><jsp:param name="activo" value="medicamentos" /></jsp:include> --%>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <aside class="sidebar">
     <div class="marca">
@@ -13,12 +11,23 @@
         </svg>
         <span>Medirecord</span>
     </div>
+
     <nav class="menu" aria-label="Principal">
-        <a href="${pageContext.request.contextPath}/index.jsp"
-           class="${param.activo == 'hoy' ? 'activo' : ''}">Hoy</a>
+        <a href="${pageContext.request.contextPath}/tomas"
+           class="${param.activo == 'hoy' ? 'activo' : ''}"
+           ${param.activo == 'hoy' ? 'aria-current="page"' : ''}>Hoy</a>
         <a href="${pageContext.request.contextPath}/medicamentos"
            class="${param.activo == 'medicamentos' ? 'activo' : ''}"
            ${param.activo == 'medicamentos' ? 'aria-current="page"' : ''}>Medicamentos</a>
-        <span class="deshabilitado" title="Próximamente">Historial</span>
+        <a href="${pageContext.request.contextPath}/tomas?vista=historial"
+           class="${param.activo == 'historial' ? 'activo' : ''}"
+           ${param.activo == 'historial' ? 'aria-current="page"' : ''}>Historial</a>
     </nav>
+
+    <div class="sidebar-pie">
+        <span class="usuario"><c:out value="${sessionScope.usuario.nombre}" /></span>
+        <form action="${pageContext.request.contextPath}/logout" method="post">
+            <button type="submit" class="btn btn-s">Cerrar sesión</button>
+        </form>
+    </div>
 </aside>

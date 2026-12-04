@@ -1,42 +1,70 @@
-
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Iniciar sesión - MediRecord</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iniciar sesión — MediRecord</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/estilos.css">
 </head>
 <body>
+<div class="auth">
 
-    <h1>Iniciar sesión en MediRecord</h1>
+    <section class="auth-marca">
+        <div class="logo">
+            <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+                <rect width="34" height="34" rx="9" fill="#fff"/>
+                <g transform="rotate(-45 17 17)">
+                    <rect x="7" y="11.5" width="20" height="11" rx="5.5" fill="#0F766E"/>
+                    <path d="M17 11.5h5.5a5.5 5.5 0 0 1 0 11H17z" fill="#0B5C56"/>
+                </g>
+            </svg>
+            <span>Medirecord</span>
+        </div>
+        <div>
+            <h1>Tus medicamentos, a la hora correcta.</h1>
+            <p>Registra lo que tomas, organiza tus horarios y lleva el control de cada dosis.</p>
+        </div>
+        <span></span>
+    </section>
 
-    <c:if test="${not empty error}"><p><c:out value="${error}" /></p></c:if>
+    <section class="auth-form">
+        <form class="tarjeta auth-tarjeta" action="${pageContext.request.contextPath}/login" method="post">
+            <div>
+                <h2>Iniciar sesión</h2>
+                <p class="suave">Ingresa con tu correo y contraseña.</p>
+            </div>
 
-    <% if ("exitoso".equals(request.getParameter("registro"))) { %>
-        <p>¡Tu cuenta fue creada correctamente! Ahora puedes iniciar sesión.</p>
-    <% } %>
+            <c:if test="${param.registro == 'exitoso'}">
+                <div class="mensaje mensaje-ok" role="status">¡Tu cuenta fue creada! Ya puedes iniciar sesión.</div>
+            </c:if>
+            <c:if test="${not empty error}">
+                <div class="mensaje mensaje-error" role="alert"><c:out value="${error}" /></div>
+            </c:if>
 
-    <form action="${pageContext.request.contextPath}/login" method="post">
+            <div class="campo">
+                <label for="correo">Correo</label>
+                <input type="email" id="correo" name="correo" required autocomplete="email"
+                       placeholder="tucorreo@ejemplo.com"
+                       value="<c:out value='${param.correo}' />" />
+            </div>
 
-        <label>Correo:</label>
-        <input type="email" name="correo" required>
+            <div class="campo">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password" required
+                       autocomplete="current-password" placeholder="••••••••" />
+            </div>
 
-        <br><br>
+            <button type="submit" class="btn btn-p">Ingresar</button>
 
-        <label>Contraseña:</label>
-        <input type="password" name="password" required>
+            <p class="pie">¿No tienes cuenta?
+                <a href="${pageContext.request.contextPath}/registro.jsp">Crear cuenta</a>
+            </p>
+        </form>
+    </section>
 
-        <br><br>
-
-        <button type="submit">Iniciar sesión</button>
-
-    </form>
-
-    <p>¿No tienes cuenta?
-        <a href="${pageContext.request.contextPath}/registro.jsp">Regístrate</a>
-    </p>
-
+</div>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* ===== MediRecord: estilos base (basado en el diseño del lienzo) ===== */
+/* ===== MediRecord: estilos (basado en el diseño del lienzo) ===== */
 :root {
   --verde: #0F766E;
   --verde-oscuro: #0B5C56;
@@ -86,12 +86,28 @@ td.vacio { white-space: normal; text-align: center; color: var(--tinta-suave); p
 .fila { display: flex; gap: 12px; }
 .fila .campo { flex: 1; min-width: 0; }
 label { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-input[type="text"], input[type="number"], input[type="date"] {
+input[type="text"], input[type="number"], input[type="date"],
+input[type="email"], input[type="password"] {
   width: 100%; min-height: 44px; padding: 0 12px;
   border: 1px solid var(--borde-fuerte); border-radius: 10px;
   font: 400 15px 'Inter', system-ui, sans-serif; color: var(--tinta); background: #fff;
 }
 input:focus { outline: 2px solid var(--verde); outline-offset: 1px; }
+
+/* ----- Desplegables (select) ----- */
+select {
+  width: 100%; min-height: 44px; padding: 0 36px 0 12px;
+  border: 1px solid var(--borde-fuerte); border-radius: 10px;
+  font: 400 15px 'Inter', system-ui, sans-serif; color: var(--tinta); background-color: #fff;
+  cursor: pointer;
+}
+select:focus { outline: 2px solid var(--verde); outline-offset: 1px; }
+
+/* ----- Barra de filtros del historial ----- */
+.tarjeta-filtros { padding: 20px; }
+.filtros-form { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
+.filtros-form .campo { flex: 1 1 160px; min-width: 140px; }
+.filtros-form .filtros-botones { display: flex; gap: 8px; flex-wrap: wrap; }
 
 /* ----- Botones ----- */
 .btn {
@@ -114,6 +130,7 @@ input:focus { outline: 2px solid var(--verde); outline-offset: 1px; }
   display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
   font-size: 13px; font-weight: 600; white-space: nowrap;
 }
+.badge-ok { background: #DCF3E8; color: #0B5C3B; }
 .badge-aviso { background: #FFF1D6; color: #7A4A06; }
 .badge-peligro { background: #F6E0E0; color: #8A1F1F; }
 .stock { display: inline-flex; align-items: center; gap: 8px; }
@@ -123,7 +140,37 @@ input:focus { outline: 2px solid var(--verde); outline-offset: 1px; }
 .mensaje-ok { background: #DCF3E8; color: #0B5C3B; }
 .mensaje-error { background: #F6E0E0; color: #6E1818; }
 
+/* ----- Pie del menú lateral (usuario + cerrar sesión) ----- */
+.sidebar-pie {
+  margin-top: auto; padding: 16px 6px 0; border-top: 1px solid var(--borde);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.sidebar-pie .usuario { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.sidebar-pie .btn { width: 100%; }
+
+/* ----- Pantallas de acceso (login y registro) ----- */
+.auth { display: flex; flex-wrap: wrap; min-height: 100vh; }
+.auth-marca {
+  flex: 1 1 420px; padding: 64px 56px; background: var(--verde); color: #fff;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 48px;
+}
+.auth-marca .logo { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700; }
+.auth-marca h1 { margin: 0 0 16px; font-size: 44px; line-height: 1.1; letter-spacing: -0.025em; max-width: 460px; }
+.auth-marca p { margin: 0; font-size: 18px; line-height: 1.5; color: #D9F2EE; max-width: 460px; }
+.auth-form {
+  flex: 1 1 420px; padding: 64px 56px; background: var(--fondo);
+  display: flex; align-items: center; justify-content: center;
+}
+.auth-tarjeta { width: 100%; max-width: 420px; padding: 32px; display: flex; flex-direction: column; gap: 18px; overflow: visible; }
+.auth-tarjeta h2 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; }
+.suave { margin: 0; color: var(--tinta-suave); font-size: 15px; }
+.auth-tarjeta .pie { text-align: center; color: var(--tinta-suave); font-size: 15px; margin: 0; }
+.auth-tarjeta .pie a { font-weight: 600; }
+.ayuda { font-size: 13px; color: var(--tinta-suave); margin-top: 6px; }
+
 @media (max-width: 720px) {
   .contenido { padding: 24px 16px; }
   .sidebar { max-width: none; border-right: 0; border-bottom: 1px solid var(--borde); }
+  .auth-marca, .auth-form { padding: 32px 20px; }
+  .auth-marca h1 { font-size: 32px; }
 }
