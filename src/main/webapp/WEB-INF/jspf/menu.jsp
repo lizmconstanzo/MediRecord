@@ -1,4 +1,3 @@
-<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <aside class="sidebar">
     <div class="marca">
@@ -13,11 +12,18 @@
     </div>
 
     <nav class="menu" aria-label="Principal">
-        <span class="deshabilitado" title="Próximamente">Hoy</span>
+        <a href="${pageContext.request.contextPath}/tomas"
+           class="${param.activo == 'hoy' ? 'activo' : ''}"
+           ${param.activo == 'hoy' ? 'aria-current="page"' : ''}>Hoy</a>
         <a href="${pageContext.request.contextPath}/medicamentos"
            class="${param.activo == 'medicamentos' ? 'activo' : ''}"
            ${param.activo == 'medicamentos' ? 'aria-current="page"' : ''}>Medicamentos</a>
-        <span class="deshabilitado" title="Próximamente">Historial</span>
+        <a href="${pageContext.request.contextPath}/tratamientos"
+           class="${param.activo == 'tratamientos' ? 'activo' : ''}"
+           ${param.activo == 'tratamientos' ? 'aria-current="page"' : ''}>Tratamientos</a>
+        <a href="${pageContext.request.contextPath}/tomas?vista=historial"
+           class="${param.activo == 'historial' ? 'activo' : ''}"
+           ${param.activo == 'historial' ? 'aria-current="page"' : ''}>Historial</a>
     </nav>
 
     <div class="sidebar-pie">

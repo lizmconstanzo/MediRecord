@@ -69,3 +69,4 @@ INSERT IGNORE INTO tratamientos (id, usuario_id, medicamento_id, frecuencia_hora
 
 INSERT IGNORE INTO historial_tomas (id, tratamiento_id, fecha_hora_programada, fecha_hora_real, estado) VALUES
 (1, 1, NOW(), NOW(), 'TOMADA');
+

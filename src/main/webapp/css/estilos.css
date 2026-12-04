@@ -94,6 +94,21 @@ input[type="email"], input[type="password"] {
 }
 input:focus { outline: 2px solid var(--verde); outline-offset: 1px; }
 
+/* ----- Desplegables (select) ----- */
+select {
+  width: 100%; min-height: 44px; padding: 0 36px 0 12px;
+  border: 1px solid var(--borde-fuerte); border-radius: 10px;
+  font: 400 15px 'Inter', system-ui, sans-serif; color: var(--tinta); background-color: #fff;
+  cursor: pointer;
+}
+select:focus { outline: 2px solid var(--verde); outline-offset: 1px; }
+
+/* ----- Barra de filtros del historial ----- */
+.tarjeta-filtros { padding: 20px; }
+.filtros-form { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
+.filtros-form .campo { flex: 1 1 160px; min-width: 140px; }
+.filtros-form .filtros-botones { display: flex; gap: 8px; flex-wrap: wrap; }
+
 /* ----- Botones ----- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -115,6 +130,7 @@ input:focus { outline: 2px solid var(--verde); outline-offset: 1px; }
   display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
   font-size: 13px; font-weight: 600; white-space: nowrap;
 }
+.badge-ok { background: #DCF3E8; color: #0B5C3B; }
 .badge-aviso { background: #FFF1D6; color: #7A4A06; }
 .badge-peligro { background: #F6E0E0; color: #8A1F1F; }
 .stock { display: inline-flex; align-items: center; gap: 8px; }

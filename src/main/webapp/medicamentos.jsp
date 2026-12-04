@@ -35,7 +35,6 @@
 
         <div class="columnas">
 
-            <%-- ===== Listado ===== --%>
             <section class="tarjeta col-tabla" aria-labelledby="titulo-lista">
                 <div class="tarjeta-cab">
                     <h2 id="titulo-lista">Mis medicamentos (<c:out value="${listaMedicamentos.size()}" />)</h2>
@@ -103,7 +102,6 @@
                 </div>
             </section>
 
-            <%-- ===== Formulario (crear / editar) ===== --%>
             <section class="tarjeta col-form" aria-labelledby="titulo-form">
                 <form class="tarjeta-cuerpo" action="${pageContext.request.contextPath}/medicamentos" method="post">
                     <h2 id="titulo-form">
