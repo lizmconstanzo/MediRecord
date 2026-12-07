@@ -24,6 +24,9 @@
         <a href="${pageContext.request.contextPath}/tomas?vista=historial"
            class="${param.activo == 'historial' ? 'activo' : ''}"
            ${param.activo == 'historial' ? 'aria-current="page"' : ''}>Historial</a>
+		<a href="${pageContext.request.contextPath}/avisos-metricas"
+		   class="${param.activo == 'avisos-metricas' ? 'activo' : ''}"
+		   ${param.activo == 'avisos-metricas' ? 'aria-current="page"' : ''}>Avisos y Métricas</a>
     </nav>
 
     <div class="sidebar-pie">
