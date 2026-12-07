@@ -64,4 +64,4 @@ Servers/
 # Virtual machine crash logs
 hs_err_pid*
 >>>>>>> refs/heads/feature/login
-replay_pid*
+replay_pid*src/main/resources/db.properties 
